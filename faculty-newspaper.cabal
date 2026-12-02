@@ -1,0 +1,89 @@
+cabal-version: 3.0
+name: faculty-newspaper
+version: 0.1.0.0
+synopsis: Faculty newspaper information system
+license: BSD-3-Clause
+license-file: LICENSE
+author: Kostik
+maintainer: mitskevich055@gmail.com
+build-type: Simple
+extra-doc-files: CHANGELOG.md, README.md
+extra-source-files: .env.example
+data-files: sql/schema.sql, sql/seed.sql
+
+common settings
+    ghc-options: -Wall
+    default-language: Haskell2010
+
+library
+    import: settings
+    hs-source-dirs: src
+    exposed-modules:
+        App.Config
+        App.Database
+        App.Error
+        Domain.Validation
+        Domain.Person
+        Domain.Publication
+        Domain.Review
+        Domain.View
+        Domain.Statistics
+        Database.Query
+        Database.Schema
+        Repository.People
+        Repository.Publications
+        Repository.Reviews
+        Repository.Views
+        Repository.Statistics
+        UI.Input
+        UI.Selection
+        UI.People
+        UI.Publications
+        UI.Menu
+        UI.Reviews
+        UI.Views
+        UI.Statistics
+    other-modules: Paths_faculty_newspaper
+    autogen-modules: Paths_faculty_newspaper
+    build-depends:
+        base ^>=4.20.2.0,
+        mysql-haskell >=1.3 && <1.4,
+        dotenv >=0.12 && <0.13,
+        bytestring,
+        text,
+        io-streams
+
+executable faculty-newspaper
+    import: settings
+    main-is: Main.hs
+    hs-source-dirs: app
+    build-depends: base ^>=4.20.2.0, faculty-newspaper
+
+test-suite config-tests
+    import: settings
+    type: exitcode-stdio-1.0
+    main-is: Main.hs
+    hs-source-dirs: test
+    build-depends: base ^>=4.20.2.0, faculty-newspaper
+
+test-suite domain-tests
+    import: settings
+    type: exitcode-stdio-1.0
+    main-is: Main.hs
+    hs-source-dirs: test-domain
+    build-depends: base ^>=4.20.2.0, faculty-newspaper, text
+
+test-suite integration-tests
+    import: settings
+    type: exitcode-stdio-1.0
+    main-is: Main.hs
+    hs-source-dirs: test-integration
+    build-depends: base ^>=4.20.2.0, faculty-newspaper, text, time, mysql-haskell
+
+test-suite cli-tests
+    import: settings
+    type: exitcode-stdio-1.0
+    main-is: Main.hs
+    hs-source-dirs: test-cli
+    build-tool-depends: faculty-newspaper:faculty-newspaper
+    build-depends: base ^>=4.20.2.0, faculty-newspaper, text, time, mysql-haskell, process
